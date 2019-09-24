@@ -1,5 +1,3 @@
-# rclone for Google Drive
-
 Installation and configuration of `rclone` for Google Drive.
 
 ## Installation
