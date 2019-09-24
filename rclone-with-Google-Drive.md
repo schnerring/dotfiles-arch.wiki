@@ -1,4 +1,6 @@
-# Installing and configuring `rclone` for Google Drive
+# `rclone` for Google Drive
+
+Installation and configuration of `rclone` for Google Drive.
 
 ## Installation
 
@@ -23,6 +25,17 @@ The `name` `gdrive` is assumed:
 
     rclone lsd gdrive:
 
+## Aliases
+
+### gddown
+
+    rclone sync gdrive: $GOOGLE_DRIVE --progress
+
+### gdup
+
+    rclone sync $GOOGLE_DRIVE gdrive: --progress
+
 ## See also
 
-[rclone docs - Google Drive](https://rclone.org/drive/)
+- [rclone](https://rclone.org)
+- [rclone docs - Google Drive](https://rclone.org/drive/)
