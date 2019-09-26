@@ -18,9 +18,9 @@ The platform's firmware implements UEFI, so in this article nothing related to l
 
 #### 32 GB RAM
 
-I'm considering playing around with *hibernation* at some point, since it would be pretty neat not having to worry about properly shutting down all the VirtualBox VMs and Docker containers, everytime I decide to power off the system or play some League on Windows.
-This means a reasonable amount of space space should be reserved for the `swap` partition. Many opinions exist in regards to the size of such a swap partition.
-[Ubuntu's Swap FAQ](https://help.ubuntu.com/community/SwapFaq#How_much_swap_do_I_need.3F) recommends a swap size of 38 GB with hibernation. Sounds reasonable enough for me and in case I change my mind, this shouldn't be a problem with LVM.
+I'm considering playing around with *hibernation* at some point, since it would be pretty neat not having to worry about properly shutting down all VMs and Docker containers, everytime I decide to power off the system or play some League on Windows.
+
+This means a reasonable amount of space should be reserved for a `swap` partition. Many opinions exist in regards to the size of such a swap partition. [Ubuntu's Swap FAQ](https://help.ubuntu.com/community/SwapFaq#How_much_swap_do_I_need.3F) recommends a swap size of 38 GB with hibernation which sounds reasonable enough for me. In case I change my mind, resizing with LVM is simple.
 
 #### [Samsung SSD 960 PRO NVMe M.2 1TB](https://www.samsung.com/us/computing/memory-storage/solid-state-drives/ssd-960-pro-m-2-1tb-mz-v6p1t0bw/)
 
