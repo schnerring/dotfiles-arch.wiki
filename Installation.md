@@ -65,5 +65,11 @@ GUID Partition Table (GPT) is used, since we're using a UEFI platform.
 [`fdisk`, `gdisk` and `parted` handle alignment automatically][arch-wiki:partitioning-partition_alignment], so one should not have to worry about how to properly align partitions.
 
 Even though it's an expensive product, it's not enterprise hardware, so hardware specifications from Samsung are incomplete and searching for more facts over the internet resulted in inconclusive answers.
-[why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda](https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda)
-[arch-wiki:partitioning-partition_alignment](https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment)
+
+## Links
+
+- [why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda]
+- [Arch Wiki - Partition Alignment][arch-wiki:partitioning-partition_alignment]
+
+[why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
+[arch-wiki:partitioning-partition_alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
