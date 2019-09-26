@@ -1,3 +1,5 @@
+# 
+
 This article details how to setup dual boot with Windows and Arch Linux.
 
 Moreover, LVM on LUKS is configured, so all Linux partitions except `/boot` will be encrypted. Windows partitions will be unencrypted, to be able to conveniently mount them inside the Linux environment.
@@ -24,7 +26,7 @@ This means a reasonable amount of space should be reserved for a `swap` partitio
 
 #### [Samsung SSD 960 PRO NVMe M.2 1TB](https://www.samsung.com/us/computing/memory-storage/solid-state-drives/ssd-960-pro-m-2-1tb-mz-v6p1t0bw/)
 
-Linux uses the `nvme` driver for NVMe drives, thus the disk is addressed as [`/dev/nvme0n1` instead of `/dev/sda`][why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda] throughout the article.
+Linux uses the `nvme` driver for NVMe drives, thus the disk is addressed as [`/dev/nvme0n1` instead of `/dev/sda`][Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?] throughout the article.
 
 #### Nvidia GeForce GTX 1080 Ti
 
@@ -62,14 +64,14 @@ GUID Partition Table (GPT) is used, since we're using a UEFI platform.
 
 #### Partition alignment
 
-[`fdisk`, `gdisk` and `parted` handle alignment automatically][arch-wiki:partitioning-partition_alignment], so one should not have to worry about how to properly align partitions.
+[`fdisk`, `gdisk` and `parted` handle alignment automatically][Arch Wiki - Partition Alignment], so one should not have to worry about how to properly align partitions.
 
 Even though it's an expensive product, it's not enterprise hardware, so hardware specifications from Samsung are incomplete and searching for more facts over the internet resulted in inconclusive answers.
 
 ## Links
 
-- [why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda]
-- [Arch Wiki - Partition Alignment][arch-wiki:partitioning-partition_alignment]
+- [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
+- [Arch Wiki - Partition Alignment]
 
-[why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
-[arch-wiki:partitioning-partition_alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
+[Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
+[Arch Wiki - Partition Alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
