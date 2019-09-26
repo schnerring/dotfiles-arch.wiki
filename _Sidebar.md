@@ -1,3 +1,3 @@
 # Table of Contents
 
-[Installation](Arch-Linux-Installation)
+[Installation](Installation)
