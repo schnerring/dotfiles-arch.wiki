@@ -10,19 +10,21 @@ I might consider more sophisticated and secure setups like encrypting `/boot` or
 
 ## Preface
 
-The instructions in this article are somewhat coupled to my desktop workstation's hardware, since that's the machine I most often tinker with. I strive to be as generic as possible, so adapting the steps to similar environments is trivial.
+The instructions in this article are somewhat coupled to my desktop workstation's hardware, since that's the machine I most often tinker with. I strive to keep instructions as generic as possible, so adapting the steps to similar environments is trivial.
+
+Windows and Arch Linux partitions are setup side by side on a *single disk*.
 
 ### Hardware specifics
 
-#### UEFI platform
+#### UEFI
 
 The platform's firmware implements UEFI, so in this article nothing related to legacy hardware and features is covered.
 
 #### 32 GB RAM
 
-I'm considering playing around with *hibernation* at some point, since it would be pretty neat not having to worry about properly shutting down all VMs and Docker containers, everytime I decide to power off the system or play some League on Windows.
+I'm considering playing around with *hibernation* at some point, since it would be pretty neat not having to worry about properly shutting down all VMs and Docker containers, everytime I decide to power off the system or play some League of Legends on Windows.
 
-This means a reasonable amount of space should be reserved for a `swap` partition. Many opinions exist in regards to the size of such a swap partition. [Ubuntu's Swap FAQ](https://help.ubuntu.com/community/SwapFaq#How_much_swap_do_I_need.3F) recommends a swap size of 38 GB with hibernation which sounds reasonable enough for me. In case I change my mind, resizing with LVM is simple.
+This means a reasonable amount of space should be reserved for a `swap` partition. Many opinions exist in regards to the size of such a swap partition. For 32 GB RAM [Ubuntu's Swap FAQ](https://help.ubuntu.com/community/SwapFaq#How_much_swap_do_I_need.3F) recommends a swap size of 38 GB with hibernation which sounds reasonable enough for me. In case I change my mind, resizing with LVM is simple.
 
 #### [Samsung SSD 960 PRO NVMe M.2 1TB](https://www.samsung.com/us/computing/memory-storage/solid-state-drives/ssd-960-pro-m-2-1tb-mz-v6p1t0bw/)
 
@@ -30,26 +32,49 @@ Linux uses the `nvme` driver for NVMe drives, thus the disk is addressed as [`/d
 
 #### Nvidia GeForce GTX 1080 Ti
 
-#### About UEFI
-
-Since the platform supports UEFI the partition table scheme of choice is the GUID Partition Table (GPT).
-
-Windows and Arch Linux partitions are setup on a *single disk*. I use the , NVMe SSD in my workstation for which 
-
 ## Partitioning
 
-GUID Partition Table (GPT) is used, since we're using a UEFI platform.
+For the layout of the partition table, naturally the [GUID Partition Table (GPT)][Wikipedia - GUID Partition Table] standard is used since it is part of the UEFI standard.
 
-### Layout
+### Partition Layout
 
-    nvme0n1     disk    
-    ├─nvme0n1p1 part    EFI Partition           500 MiB     /boot/efi
-    ├─nvme0n1p2 part    Microsoft reserved       16 MiB
-    ├─nvme0n1p3 part    Windows "System"    C:  100 GiB     /mnt/windows/system
-    ├─nvme0n1p4 part    Windows "Data"      D:   50 GiB     /mnt/windows/data
-    ├─nvme0n1p5 part    Windows "Games"     E:  150 GiB     /mnt/windows/games
-    ├─nvme0n1p6 crypt   Linux LVM               XXX GiB     cryptlvm
-    └─nvme0n1p5         Arch Linux boot         500 MiB     /boot
+The following layout is what I like and works well for me.
+
+    NAME            SIZE    LINUX MNT POINT         WIN MNT POINT   TYPE
+    nvme0n1         953G
+    ├─nvme0n1p1     500M    /boot/efi                               EF00 (EFI System)
+    ├─nvme0n1p2      16M                                            0C01 (Microsoft reserved)
+    ├─nvme0n1p3     100G    /mnt/windows/system     C: (System)     0700 (Microsoft basic data)
+    ├─nvme0n1p4      50G    /mnt/windows/data       D: (Data)       0700 (Microsoft basic data)
+    ├─nvme0n1p5     150G    /mnt/windows/games      E: (Games)      0700 (Microsoft basic data)
+    ├─nvme0n1p6     200G                                            8E00 (Linux LVM)
+    └─nvme0n1p7     500M    /boot                                   8300 (Linux filesystem)
+
+- `Windows Bootloader` and `GRUB` reside on the *EFI partition*
+- Windows partitions:
+  - *Microsoft reserved (MSR)* is required by Windows
+  - *C: (System)*: Windows' "/"; wiped on Windows reinstall. Contains common programs, drivers etc.
+  - *D: (Data)*: Windows' "/home". Survives Windows reinstall. Downloads, Documents, Pictures etc.
+  - *E: (Games)*: Steam Library, savegames etc. to reduce download time when reinstalling Windows
+- Linux partitions:
+  - `luks2` cryptographic volume, containing everything except `/boot`
+  - `/boot` partition(s)
+
+Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boot` partitions for extra Linux installations.
+
+If I *really* cared about utilizing that space, I could use it for overprovisioning in the meantime. But even if I'd perform 24/7 torture write testing benchmarks - a very atypical workload even for a poweruser - I highly doubt I'd see any performance gains.
+
+### LVM Layout
+
+The partition `nvme0n1p6` contains the cryptographic `luks2` volume. Inside that volume an LVM
+
+    NAME                                TYPE    SIZE    MOUNTPOINT
+    nvme0n1p6                           part
+    └─cryptlvm                          crypt                
+      ├─schnerring--desktop-arch--swap  lvm      38G     [SWAP]
+      ├─schnerring--desktop-arch--root  lvm      32G     /
+      ├─schnerring--desktop-arch--var   lvm      30G     /var
+      └─schnerring--desktop-arch--home  lvm     113G     /home
 
 #### Preparing the disk
 
@@ -72,6 +97,8 @@ Even though it's an expensive product, it's not enterprise hardware, so hardware
 
 - [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
 - [Arch Wiki - Partition Alignment]
+- [Wikipedia - GUID Partition Table]
 
 [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
 [Arch Wiki - Partition Alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
+[Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
