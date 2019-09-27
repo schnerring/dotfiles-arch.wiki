@@ -38,7 +38,7 @@ For the layout of the partition table, naturally the [GUID Partition Table (GPT)
 
 ### Partition Layout
 
-The following layout is what I like and works well for me.
+The following is my preferred layout.
 
     NAME            SIZE    LINUX MNT POINT         WIN MNT POINT   TYPE
     nvme0n1         953G
@@ -50,15 +50,18 @@ The following layout is what I like and works well for me.
     ├─nvme0n1p6     200G                                            8E00 (Linux LVM)
     └─nvme0n1p7     500M    /boot                                   8300 (Linux filesystem)
 
-- `Windows Bootloader` and `GRUB` reside on the *EFI partition*
+- `Windows Bootloader` and `GRUB` reside on the **EFI partition**
 - Windows partitions:
-  - *Microsoft reserved (MSR)* is required by Windows
-  - *C: (System)*: Windows' "/"; wiped on Windows reinstall. Contains common programs, drivers etc.
-  - *D: (Data)*: Windows' "/home". Survives Windows reinstall. Downloads, Documents, Pictures etc.
-  - *E: (Games)*: Steam Library, savegames etc. to reduce download time when reinstalling Windows
+  - **Microsoft reserved (MSR)**: required by Windows
+  - **C: (System)**: "Windows root"; containing common programs, drivers etc.__*__
+  - **D: (Data)**: "Windows home"; User downloads, documents, pictures etc.__**__
+  - **E: (Games)**: Steam library; savegames etc.__**__
 - Linux partitions:
-  - `luks2` cryptographic volume, containing everything except `/boot`
+  - `luks2` **cryptographic volume**, containing everything except `/boot`
   - `/boot` partition(s)
+
+__*__ data doesn't persist throughout OS reinstalls
+__**__ data persists throughout OS reinstalls
 
 Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boot` partitions for extra Linux installations.
 
