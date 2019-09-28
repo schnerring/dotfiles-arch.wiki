@@ -52,15 +52,16 @@ The following is my preferred layout.
 
 - `Windows Bootloader` and `GRUB` reside on the **EFI partition**
 - Windows partitions:
-  - **Microsoft reserved (MSR)**: required by Windows
-  - **C: (System)**: "Windows root"; containing common programs, drivers etc.__*__
-  - **D: (Data)**: "Windows home"; User downloads, documents, pictures etc.__**__
-  - **E: (Games)**: Steam library; savegames etc.__**__
-- Linux partitions:
-  - `luks2` **cryptographic volume**, containing everything except `/boot`
-  - `/boot` partition(s)
+  - *Microsoft reserved (MSR)*: required by Windows
+  - *C: (System) / "Windows root"*: common programs, drivers etc.__*__
+  - *D: (Data) / "Windows home"*: user downloads, documents, pictures etc.__**__
+  - *E: (Games) / Steam library*: savegames etc.__**__
+- Linux partitions
+  - *`LUKS2` cryptographic volume*: encrypted `LVM` partitions
+  - *`/boot` partition(s)*: unencrypted
 
 __*__ data doesn't persist throughout OS reinstalls
+
 __**__ data persists throughout OS reinstalls
 
 Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boot` partitions for extra Linux installations.
@@ -69,7 +70,7 @@ If I *really* cared about utilizing that space, I could use it for overprovision
 
 ### LVM Layout
 
-The partition `nvme0n1p6` contains the cryptographic `luks2` volume. Inside that volume an LVM
+The partition `nvme0n1p6` contains the cryptographic `LUKS2` volume named `cryptlvm`.
 
     NAME                                TYPE    SIZE    MOUNTPOINT
     nvme0n1p6                           part
