@@ -32,9 +32,11 @@ Linux uses the `nvme` driver for NVMe drives, thus the disk is addressed as [`/d
 
 #### Nvidia GeForce GTX 1080 Ti
 
+Generally, the open source `nouveau` driver worked fine for me. For this card though, I've had problems using power saving features. More specifically, when my monitors went to standby, it was impossible to wake them up after. These problems don't occur when using the proprietary `nvidia` drivers.
+
 ## Partitioning
 
-For the layout of the partition table, naturally the [GUID Partition Table (GPT)][Wikipedia - GUID Partition Table] standard is used since it is part of the UEFI standard.
+For the layout of the partition table, naturally the [GUID Partition Table (GPT)][Wikipedia - GUID Partition Table] standard is used since it's part of the UEFI standard.
 
 ### Partition Layout
 
@@ -57,7 +59,7 @@ The following is my preferred layout.
   - *D: (Data) / "Windows home"*: user downloads, documents, pictures etc.__**__
   - *E: (Games) / Steam library*: savegames etc.__**__
 - Linux partitions
-  - *`LUKS2` cryptographic volume*: encrypted `LVM` partitions
+  - *`LUKS` encrypted `dm-crypt` volume*: encrypted `LVM` partitions
   - *`/boot` partition(s)*: unencrypted
 
 __*__ data doesn't persist throughout OS reinstalls
@@ -66,11 +68,13 @@ __**__ data persists throughout OS reinstalls
 
 Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boot` partitions for extra Linux installations.
 
-If I *really* cared about utilizing that space, I could use it for overprovisioning in the meantime. But even if I'd perform 24/7 torture write testing benchmarks - a very atypical workload even for a poweruser - I highly doubt I'd see any performance gains.
+If I *really* cared about utilizing that space, I could use it for overprovisioning in the meantime. But even if I'd perform 24/7 torture write testing benchmarks - a very atypical workload even for powerusers - I highly doubt I'd see any performance gains.
 
-### LVM Layout
+### LVM on LUKS
 
-The partition `nvme0n1p6` contains the cryptographic `LUKS2` volume named `cryptlvm`.
+#### Layout
+
+To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem will be used. Inside the encrypted partition, an `LVM` container will be setup
 
     NAME                                TYPE    SIZE    MOUNTPOINT
     nvme0n1p6                           part
@@ -79,6 +83,41 @@ The partition `nvme0n1p6` contains the cryptographic `LUKS2` volume named `crypt
       ├─schnerring--desktop-arch--root  lvm      32G     /
       ├─schnerring--desktop-arch--var   lvm      30G     /var
       └─schnerring--desktop-arch--home  lvm     113G     /home
+
+#### Metadata
+
+When setting up `LUKS` encrypted `dm-crypt` volumes, part of the volume is reserved for metadata.
+
+> For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is *2 MiB*. LUKS2 header is *4 MiB* or if created with cryptsetup < 2.1 or *16 MiB* if created with cryptsetup ≥ 2.1.
+> [source: Arch Wiki][Arch Wiki - dm-crypt - Drive Preparation]
+
+`LVM`'s *physical volumes* and *volume groups* and also store metadata:
+
+> By default, an identical copy of the metadata is maintained in every metadata area in every physical volume within the volume group.
+> [source: Red Hat LVM Documentation][Red Hat - Appendix D. LVM Volume Group Metadata]
+
+#### Achieving *exactly* 100 GiB of usable LVM space
+
+So, when setting up LVM on LUKS and you want the allocatable space to be e.g. *exactly* e.g 100 GiB, for "OCD reasons", metadata has to be taken into account.
+
+The overall partition size should therefore be the following: `100 GiB + (overall metadata size)`
+
+The overall metadata size depends on a couple of factors:
+
+- `cryptsetup` version
+- encryption type (`LUKS1`, `LUKS2` etc.)
+- `--dataalignment` of LVM *Physical Volume*
+- the *Physical Extent* size of LVM *Volume Group*
+
+When using the latest version of `cryptsetup`, the metadata size of a `LUKS2` volume is **16 MiB**.
+
+For a Physical Volume with a `--dataalignment` of 1 MiB and a Volume Group with a default Physical Extent Size of 4 MiB, overall *4 MiB* are reserved for metadata.
+
+So the overall metadata size is **20 MiB**, meaning that the partition should be `100 GiB + 20 MiB = 102420 MiB`.
+
+If you don't care about the exact size of allocatable space of your LVM container, this doesn't matter. Where it starts mattering is if you use a TLC SSD. It's generally good practice to align partitions to your SSD's Erase Block Size to increase longevity and performance(?). TLC drives have an odd EBS of 1.5 MiB. That's not a power of 2 and none of the partitioning tooling I know of takes this into account.
+
+You have to provide `gdisk`, `cryptsetup`, `pvcreate` and `vgcreate` with additional arguments to properly align everything.
 
 #### Preparing the disk
 
@@ -106,3 +145,6 @@ Even though it's an expensive product, it's not enterprise hardware, so hardware
 [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
 [Arch Wiki - Partition Alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
 [Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
+[man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html
+[Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
+[Red Hat - Appendix D. LVM Volume Group Metadata]: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/logical_volume_manager_administration/lvm_metadata
