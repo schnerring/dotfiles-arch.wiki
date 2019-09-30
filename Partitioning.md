@@ -2,25 +2,25 @@ For the layout of the partition table, naturally the [GUID Partition Table (GPT)
 
 ## Partitioning Layout
 
-    NAME        SIZE    LINUX MNT POINT         WIN MNT POINT   TYPE
+    NAME        SIZE    LINUX MNT POINT        WIN MNT POINT   TYPE
     nvme0n1     953G
-    ├─nvme0n1p1 500M    /boot/efi                               EF00 (EFI System)
-    ├─nvme0n1p2  16M                                            0C01 (Microsoft reserved)
-    ├─nvme0n1p3 100G    /mnt/windows/system     C: (System)     0700 (Microsoft basic data)
-    ├─nvme0n1p4  50G    /mnt/windows/data       D: (Data)       0700 (Microsoft basic data)
-    ├─nvme0n1p5 150G    /mnt/windows/games      E: (Games)      0700 (Microsoft basic data)
-    ├─nvme0n1p6 200G                                            8E00 (Linux LVM)
-    └─nvme0n1p7 500M    /boot                                   8300 (Linux filesystem)
+    ├─nvme0n1p1 500M    /boot/efi                              EF00 (EFI System)
+    ├─nvme0n1p2  16M                                           0C01 (Microsoft reserved)
+    ├─nvme0n1p3 100G    /mnt/windows/system    C: (System)     0700 (Microsoft basic data)
+    ├─nvme0n1p4  50G    /mnt/windows/data      D: (Data)       0700 (Microsoft basic data)
+    ├─nvme0n1p5 150G    /mnt/windows/games     E: (Games)      0700 (Microsoft basic data)
+    ├─nvme0n1p6 200G                                           8E00 (Linux LVM)
+    └─nvme0n1p7 500M    /boot                                  8300 (Linux filesystem)
 
 - `Windows Bootloader` and `GRUB` reside on the **EFI partition**
 - Windows partitions:
-  - *Microsoft reserved (MSR)*: required by Windows
-  - *C: (System) / "Windows root"*: common programs, drivers etc.__*__
-  - *D: (Data) / "Windows home"*: user downloads, documents, pictures etc.__**__
-  - *E: (Games) / Steam library*: savegames etc.__**__
+  - **Microsoft reserved (MSR)**: required by Windows
+  - **C: (System) / "Windows root"**: common programs, drivers etc.__*__
+  - **D: (Data) / "Windows home"**: user downloads, documents, pictures etc.__**__
+  - **E: (Games) / Steam library**: savegames etc.__**__
 - Linux partitions
-  - *`LUKS` encrypted `dm-crypt` volume*: encrypted `LVM` partitions
-  - *`/boot` partition(s)*: unencrypted
+  - **`LUKS` encrypted `dm-crypt` volume**: encrypted `LVM` partitions
+  - **`/boot` partition(s)**: unencrypted
 
 __*__ data doesn't persist throughout OS reinstalls
 __**__ data persists throughout OS reinstalls
@@ -42,6 +42,10 @@ To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the 
       ├─schnerring--desktop-arch--root  lvm      32G     /
       ├─schnerring--desktop-arch--var   lvm      30G     /var
       └─schnerring--desktop-arch--home  lvm     113G     /home
+
+- `cryptlvm`: `LUKS` encrypted, LVM **Physical Volume** (PV)
+- `schnerring-desktop`: LVM **Volume Group** (VG)
+- `arch-swap`, `arch-root`, `arch-var`, `arch-home`: the LVM **Logical Volume**s (LV)
 
 ### About Metadata
 
@@ -67,8 +71,8 @@ The size of the metadata depends on a couple of factors:
 
 - `cryptsetup` version
 - encryption type: `LUKS1`, `LUKS2` etc.
-- `--dataalignment` of LVM *Physical Volume* (PV)
-- *Physical Extent* size of LVM *Volume Group* (VG)
+- `--dataalignment` of LVM *Physical Volume*
+- *Physical Extent* size of LVM *Volume Group*
 
 When using the latest version of `cryptsetup`, the default metadata size of a `LUKS2` volume is **16 MiB**.
 
