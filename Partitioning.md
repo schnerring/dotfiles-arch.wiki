@@ -22,8 +22,12 @@ For the layout of the partition table, naturally the [GUID Partition Table (GPT)
   - `LUKS` encrypted `dm-crypt` volume with encrypted `LVM` partitions inside
   - `/boot` partition(s): unencrypted
 
+---
+
 __*__ data doesn't persist throughout OS reinstalls
 __**__ data persists throughout OS reinstalls
+
+---
 
 Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boot` partitions for extra Linux installations.
 
