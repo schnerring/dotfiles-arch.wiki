@@ -1,4 +1,4 @@
-Partition alignment should always be considered in regards to performance, longevity and resilience when setting up any kind of storage system. On a small scale, misaligned storage systems might even go unnoticed but when setting up more advanced storage systems on enterprise scale, e.g. RAID or ZFS, adjusting alignment and other parts of the storage system becomes more and more important.
+Partition alignment always needs to be considered in regards to performance, longevity and resilience when setting up any kind of storage system. On a small scale, misaligned storage systems might even go unnoticed but when setting up more advanced storage systems on enterprise scale, e.g. RAID or ZFS, adjusting alignment and other parts of the storage system becomes more and more important.
 
 ## Preface
 
@@ -23,6 +23,17 @@ While it was possible (and required) to understand everything going on under the
 So unless you're an electcrical engineer working for a flash memory manufacturer or someone who creates massive, enterprise-scale storage solutions, you really don't have to know about these implementation details, i.e. SSD internal specifics.
 
 As an average consumer you should regard implementation details as black magic and trust the engineers that build SSDs and the ecosystem around it to choose *sane default settings* for you.
+
+### MiB alignment
+
+> `fdisk`, `gdisk` and `parted` handle alignment automatically. See [GNU Parted#Check alignment](https://wiki.archlinux.org/index.php/GNU_Parted#Check_alignment) if you want to verify your alignment after partitioning. [source][Arch Wiki - Partitioning#Partition_alignment]
+
+By default, `gdisk` aligns on 2048-sector boundaries on a 512B sector drive which happens to be 1 MiB.
+
+`cryptsetup` reserves space for metadata which by default is MiB aligned.
+
+`pvcreate`, `vgcreate` and `lvcreate` default settings also use MiB alignment if used on a partitioned drive.
+If `pvcreate`ing without partitioning the drive first, specify `--dataalignment 1m`.
 
 ## Aligning partitioning to SSD's *Erase Block Size*
 
