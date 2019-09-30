@@ -2,6 +2,9 @@
 
 - [Home](Home)
 - [Hardware](Hardware)
-- [Partitioning](Partitioning)
-  - [Partition Alignment](Partition-Alignment)
+- Pre-installation
+- Preparing the drive
+  - [Partitioning](Partitioning)
+    - [Partition Alignment](Partition-Alignment)
+  - [LVM on LUKS](LVM-on-LUKS)
 - [Installation](Installation)

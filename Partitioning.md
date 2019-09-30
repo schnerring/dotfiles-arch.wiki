@@ -29,24 +29,6 @@ Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boo
 
 If I *really* cared about utilizing that space, I could use it for overprovisioning in the meantime. But even if I'd perform 24/7 torture write testing benchmarks - a very atypical workload even for powerusers - I highly doubt I'd see any performance gains.
 
-## LVM on LUKS
-
-### Layout
-
-To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the encrypted partition the `LVM` container is setup.
-
-    NAME                                TYPE    SIZE    MOUNTPOINT
-    nvme0n1p6                           part
-    └─cryptlvm                          crypt                
-      ├─schnerring--desktop-arch--swap  lvm      38G     [SWAP]
-      ├─schnerring--desktop-arch--root  lvm      32G     /
-      ├─schnerring--desktop-arch--var   lvm      30G     /var
-      └─schnerring--desktop-arch--home  lvm     113G     /home
-
-- `cryptlvm`: `LUKS` encrypted, LVM `Physical Volume (PV)`
-- `schnerring-desktop`: LVM `Volume Group (VG)`
-- `arch-swap`, `arch-root`, `arch-var`, `arch-home`: the LVM `Logical Volumes (LV)`
-
 ## Partition alignment
 
 Partition alignment needs to happen on every layer of the storage system, to increase performance, SSD longevity etc.

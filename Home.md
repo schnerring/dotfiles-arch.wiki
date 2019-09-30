@@ -20,6 +20,9 @@ The wiki keeps evolving, much like my setup, so I don't hesitate to throw things
 
 - [Home](Home)
 - [Hardware](Hardware)
-- [Partitioning](Partitioning)
-  - [Partition Alignment](Partition-Alignment)
+- Pre-installation
+- Preparing the drive
+  - [Partitioning](Partitioning)
+    - [Partition Alignment](Partition-Alignment)
+  - [LVM on LUKS](LVM-on-LUKS)
 - [Installation](Installation)
