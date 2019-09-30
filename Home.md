@@ -18,4 +18,7 @@ The wiki keeps evolving, much like my setup, so I don't hesitate to throw things
 
 ## Table of Contents
 
-[Installation](Installation)
+- [Home](Home)
+- [Hardware](Hardware)
+- [Partitioning](Partitioning)
+- [Installation](Installation)

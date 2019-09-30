@@ -1,3 +1,6 @@
 # Table of Contents
 
-[Installation](Installation)
+- [Home](Home)
+- [Hardware](Hardware)
+- [Partitioning](Partitioning)
+- [Installation](Installation)
