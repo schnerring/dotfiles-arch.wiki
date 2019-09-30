@@ -1,18 +1,16 @@
 For the layout of the partition table, naturally the [GUID Partition Table (GPT)][Wikipedia - GUID Partition Table] standard is used since it's part of the UEFI standard.
 
-### Partition Layout
+## Partitioning Layout
 
-I like the following layout.
-
-    NAME            SIZE    LINUX MNT POINT         WIN MNT POINT   TYPE
-    nvme0n1         953G
-    ├─nvme0n1p1     500M    /boot/efi                               EF00 (EFI System)
-    ├─nvme0n1p2      16M                                            0C01 (Microsoft reserved)
-    ├─nvme0n1p3     100G    /mnt/windows/system     C: (System)     0700 (Microsoft basic data)
-    ├─nvme0n1p4      50G    /mnt/windows/data       D: (Data)       0700 (Microsoft basic data)
-    ├─nvme0n1p5     150G    /mnt/windows/games      E: (Games)      0700 (Microsoft basic data)
-    ├─nvme0n1p6     200G                                            8E00 (Linux LVM)
-    └─nvme0n1p7     500M    /boot                                   8300 (Linux filesystem)
+    NAME        SIZE    LINUX MNT POINT         WIN MNT POINT   TYPE
+    nvme0n1     953G
+    ├─nvme0n1p1 500M    /boot/efi                               EF00 (EFI System)
+    ├─nvme0n1p2  16M                                            0C01 (Microsoft reserved)
+    ├─nvme0n1p3 100G    /mnt/windows/system     C: (System)     0700 (Microsoft basic data)
+    ├─nvme0n1p4  50G    /mnt/windows/data       D: (Data)       0700 (Microsoft basic data)
+    ├─nvme0n1p5 150G    /mnt/windows/games      E: (Games)      0700 (Microsoft basic data)
+    ├─nvme0n1p6 200G                                            8E00 (Linux LVM)
+    └─nvme0n1p7 500M    /boot                                   8300 (Linux filesystem)
 
 - `Windows Bootloader` and `GRUB` reside on the **EFI partition**
 - Windows partitions:
@@ -31,9 +29,9 @@ Around 2.5 GiB are left unused at the end of the drive. This allows adding `/boo
 
 If I *really* cared about utilizing that space, I could use it for overprovisioning in the meantime. But even if I'd perform 24/7 torture write testing benchmarks - a very atypical workload even for powerusers - I highly doubt I'd see any performance gains.
 
-### LVM on LUKS
+## LVM on LUKS
 
-#### Layout
+### Layout
 
 To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the encrypted partition the `LVM` container is setup.
 
@@ -45,9 +43,9 @@ To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the 
       ├─schnerring--desktop-arch--var   lvm      30G     /var
       └─schnerring--desktop-arch--home  lvm     113G     /home
 
-#### Metadata
+### About Metadata
 
-When setting up `LUKS` encrypted `dm-crypt` volumes, part of the volume is reserved for metadata.
+When setting up LUKS encrypted volumes, part of the volume is reserved for metadata.
 
 > For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is **2 MiB**. LUKS2 header is **4 MiB** or if created with cryptsetup < 2.1 or **16 MiB** if created with cryptsetup ≥ 2.1.
 >
@@ -83,3 +81,15 @@ All of the above doesn't matter, unless you have reasons like I do or if you're 
 ### Triple Layer Cell SSD
 
 Read more about why and how to properly align partitions for TLC SSDs.
+
+## Links
+
+- [Wikipedia - GUID Partition Table]
+- [Arch Wiki - dm-crypt - Drive Preparation]
+- [Red Hat - Appendix D. LVM Volume Group Metadata]
+- [man7.org - cryptsetup]
+
+[Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
+[Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
+[Red Hat - Appendix D. LVM Volume Group Metadata]: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/logical_volume_manager_administration/lvm_metadata
+[man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html

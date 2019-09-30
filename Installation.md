@@ -18,12 +18,3 @@ I might consider more sophisticated and secure setups like encrypting `/boot` or
 
 - Set UTC, disable Internet time
 - Disable Fast Boot
-
-## Links
-
-- [Wikipedia - GUID Partition Table]
-
-[Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
-[man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html
-[Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
-[Red Hat - Appendix D. LVM Volume Group Metadata]: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/logical_volume_manager_administration/lvm_metadata

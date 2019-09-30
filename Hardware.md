@@ -22,10 +22,12 @@ Generally, the open source `nouveau` driver worked fine for me. For this card th
 
 ## Links
 
-- [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
+- [Arch Wiki - Power Management - Suspend and hibernate]
 - [Ubuntu SwapFaq - How much swap do I need?]
+- [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
+- [Samsung SSD 960 PRO NVMe M.2 1TB]
 
 [Arch Wiki - Power Management - Suspend and hibernate]: https://wiki.archlinux.org/index.php/Power_management/Suspend_and_hibernate
 [Ubuntu SwapFaq - How much swap do I need?]: https://help.ubuntu.com/community/SwapFaq#How_much_swap_do_I_need.3F
-[Samsung SSD 960 PRO NVMe M.2 1TB]: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/ssd-960-pro-m-2-1tb-mz-v6p1t0bw/
 [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
+[Samsung SSD 960 PRO NVMe M.2 1TB]: https://www.samsung.com/us/computing/memory-storage/solid-state-drives/ssd-960-pro-m-2-1tb-mz-v6p1t0bw/
