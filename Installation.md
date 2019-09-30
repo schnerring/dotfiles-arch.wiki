@@ -1,5 +1,3 @@
-# 
-
 This article details how to setup dual boot with Windows and Arch Linux.
 
 Moreover, LVM on LUKS is configured, so all Linux partitions except `/boot` will be encrypted. Windows partitions will be unencrypted, to be able to conveniently mount them inside the Linux environment.
@@ -74,7 +72,7 @@ If I *really* cared about utilizing that space, I could use it for overprovision
 
 #### Layout
 
-To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem will be used. Inside the encrypted partition, an `LVM` container will be setup
+To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the encrypted partition the `LVM` container is setup.
 
     NAME                                TYPE    SIZE    MOUNTPOINT
     nvme0n1p6                           part
@@ -88,38 +86,44 @@ To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem will be used. Inside
 
 When setting up `LUKS` encrypted `dm-crypt` volumes, part of the volume is reserved for metadata.
 
-> For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is *2 MiB*. LUKS2 header is *4 MiB* or if created with cryptsetup < 2.1 or *16 MiB* if created with cryptsetup ≥ 2.1.
+> For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is **2 MiB**. LUKS2 header is **4 MiB** or if created with cryptsetup < 2.1 or **16 MiB** if created with cryptsetup ≥ 2.1.
+>
 > [source: Arch Wiki][Arch Wiki - dm-crypt - Drive Preparation]
 
-`LVM`'s *physical volumes* and *volume groups* and also store metadata:
+`LVM`'s *physical volumes* and *volume groups* also store metadata:
 
 > By default, an identical copy of the metadata is maintained in every metadata area in every physical volume within the volume group.
+>
 > [source: Red Hat LVM Documentation][Red Hat - Appendix D. LVM Volume Group Metadata]
 
-#### Achieving *exactly* 100 GiB of usable LVM space
+#### Creating *exact* LVM containers
 
-So, when setting up LVM on LUKS and you want the allocatable space to be e.g. *exactly* e.g 100 GiB, for "OCD reasons", metadata has to be taken into account.
+Let's say for reasons I want the usable space inside my LVM on LUKS container to be *exactly 100 GiB*.
 
-The overall partition size should therefore be the following: `100 GiB + (overall metadata size)`
+LUKS and LVM metadata has to be taken into account, so the overall partition size is `100 GiB + (LUKS metadata size) + (LVM metadata size)`
 
-The overall metadata size depends on a couple of factors:
+The size of the metadata depends on a couple of factors:
 
 - `cryptsetup` version
-- encryption type (`LUKS1`, `LUKS2` etc.)
-- `--dataalignment` of LVM *Physical Volume*
-- the *Physical Extent* size of LVM *Volume Group*
+- encryption type: `LUKS1`, `LUKS2` etc.
+- `--dataalignment` of LVM *Physical Volume* (PV)
+- *Physical Extent* size of LVM *Volume Group* (VG)
 
-When using the latest version of `cryptsetup`, the metadata size of a `LUKS2` volume is **16 MiB**.
+When using the latest version of `cryptsetup`, the default metadata size of a `LUKS2` volume is **16 MiB**.
 
 For a Physical Volume with a `--dataalignment` of 1 MiB and a Volume Group with a default Physical Extent Size of 4 MiB, overall *4 MiB* are reserved for metadata.
 
-So the overall metadata size is **20 MiB**, meaning that the partition should be `100 GiB + 20 MiB = 102420 MiB`.
+This amounts to an overall metadata size of **20 MiB**, resulting in a partition size of `100 GiB + 20 MiB = 102420 MiB`.
 
-If you don't care about the exact size of allocatable space of your LVM container, this doesn't matter. Where it starts mattering is if you use a TLC SSD. It's generally good practice to align partitions to your SSD's Erase Block Size to increase longevity and performance(?). TLC drives have an odd EBS of 1.5 MiB. That's not a power of 2 and none of the partitioning tooling I know of takes this into account.
+All of the above doesn't matter, unless you have reasons like I do or if you're using a **Triple Layer Cell (TLC)** SSD.
 
-You have to provide `gdisk`, `cryptsetup`, `pvcreate` and `vgcreate` with additional arguments to properly align everything.
+### Triple Layer Cell SSD
+
+Read more about why and how to properly align partitions for TLC SSDs.
 
 #### Preparing the disk
+
+
 
 #### Partitioning with gdisk
 
@@ -130,20 +134,12 @@ You have to provide `gdisk`, `cryptsetup`, `pvcreate` and `vgcreate` with additi
 - Set UTC, disable Internet time
 - Disable Fast Boot
 
-#### Partition alignment
-
-[`fdisk`, `gdisk` and `parted` handle alignment automatically][Arch Wiki - Partition Alignment], so one should not have to worry about how to properly align partitions.
-
-Even though it's an expensive product, it's not enterprise hardware, so hardware specifications from Samsung are incomplete and searching for more facts over the internet resulted in inconclusive answers.
-
 ## Links
 
 - [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
-- [Arch Wiki - Partition Alignment]
 - [Wikipedia - GUID Partition Table]
 
 [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
-[Arch Wiki - Partition Alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
 [Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
 [man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html
 [Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
