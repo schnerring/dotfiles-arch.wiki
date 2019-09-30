@@ -12,15 +12,15 @@ For the layout of the partition table, naturally the [GUID Partition Table (GPT)
     ├─nvme0n1p6 200G                                           8E00 (Linux LVM)
     └─nvme0n1p7 500M    /boot                                  8300 (Linux filesystem)
 
-- `Windows Bootloader` and `GRUB` reside on the **EFI partition**
+- `Windows Bootloader` and `GRUB` reside on the `EFI partition`
 - Windows partitions:
-  - **Microsoft reserved (MSR)**: required by Windows
-  - **C: (System) / "Windows root"**: common programs, drivers etc.__*__
-  - **D: (Data) / "Windows home"**: user downloads, documents, pictures etc.__**__
-  - **E: (Games) / Steam library**: savegames etc.__**__
+  - `Microsoft reserved (MSR)`: required by Windows
+  - `C: (System) / "Windows root"`: common programs, drivers etc. __*__
+  - `D: (Data) / "Windows home"`: user downloads, documents, pictures etc. __**__
+  - `E: (Games) / Steam library`: savegames etc. __**__
 - Linux partitions
-  - **`LUKS` encrypted `dm-crypt` volume**: encrypted `LVM` partitions
-  - **`/boot` partition(s)**: unencrypted
+  - `LUKS` encrypted `dm-crypt` volume with encrypted `LVM` partitions inside
+  - `/boot` partition(s): unencrypted
 
 __*__ data doesn't persist throughout OS reinstalls
 __**__ data persists throughout OS reinstalls
@@ -43,57 +43,28 @@ To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the 
       ├─schnerring--desktop-arch--var   lvm      30G     /var
       └─schnerring--desktop-arch--home  lvm     113G     /home
 
-- `cryptlvm`: `LUKS` encrypted, LVM **Physical Volume** (PV)
-- `schnerring-desktop`: LVM **Volume Group** (VG)
-- `arch-swap`, `arch-root`, `arch-var`, `arch-home`: the LVM **Logical Volume**s (LV)
+- `cryptlvm`: `LUKS` encrypted, LVM `Physical Volume (PV)`
+- `schnerring-desktop`: LVM `Volume Group (VG)`
+- `arch-swap`, `arch-root`, `arch-var`, `arch-home`: the LVM `Logical Volumes (LV)`
 
-### About Metadata
+## Partition alignment
 
-When setting up LUKS encrypted volumes, part of the volume is reserved for metadata.
+Partition alignment needs to happen on every layer of the storage system, to increase performance, SSD longevity etc.
 
-> For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is **2 MiB**. LUKS2 header is **4 MiB** or if created with cryptsetup < 2.1 or **16 MiB** if created with cryptsetup ≥ 2.1.
->
-> [source: Arch Wiki][Arch Wiki - dm-crypt - Drive Preparation]
+> `fdisk`, `gdisk` and `parted` handle alignment automatically. See [GNU Parted#Check alignment](https://wiki.archlinux.org/index.php/GNU_Parted#Check_alignment) if you want to verify your alignment after partitioning. [source][Arch Wiki - Partitioning#Partition_alignment]
 
-`LVM`'s *physical volumes* and *volume groups* also store metadata:
+The same holds true for `cryptsetup` and LVM tools like `pvcreate`, `vgcreate` and `lvcreate`.
 
-> By default, an identical copy of the metadata is maintained in every metadata area in every physical volume within the volume group.
->
-> [source: Red Hat LVM Documentation][Red Hat - Appendix D. LVM Volume Group Metadata]
-
-#### Creating *exact* LVM containers
-
-Let's say for reasons I want the usable space inside my LVM on LUKS container to be *exactly 100 GiB*.
-
-LUKS and LVM metadata has to be taken into account, so the overall partition size is `100 GiB + (LUKS metadata size) + (LVM metadata size)`
-
-The size of the metadata depends on a couple of factors:
-
-- `cryptsetup` version
-- encryption type: `LUKS1`, `LUKS2` etc.
-- `--dataalignment` of LVM *Physical Volume*
-- *Physical Extent* size of LVM *Volume Group*
-
-When using the latest version of `cryptsetup`, the default metadata size of a `LUKS2` volume is **16 MiB**.
-
-For a Physical Volume with a `--dataalignment` of 1 MiB and a Volume Group with a default Physical Extent Size of 4 MiB, overall *4 MiB* are reserved for metadata.
-
-This amounts to an overall metadata size of **20 MiB**, resulting in a partition size of `100 GiB + 20 MiB = 102420 MiB`.
-
-All of the above doesn't matter, unless you have reasons like I do or if you're using a **Triple Layer Cell (TLC)** SSD.
-
-### Triple Layer Cell SSD
-
-Read more about why and how to properly align partitions for TLC SSDs.
+Nowadays, I monstly stick with default settings. If you want to read more about my reasoning behind that, check out the wiki article about [partition alignment](Partition-Alignment).
 
 ## Links
 
 - [Wikipedia - GUID Partition Table]
+- [Arch Wiki - Partitioning#Partition_alignment]
 - [Arch Wiki - dm-crypt - Drive Preparation]
 - [Red Hat - Appendix D. LVM Volume Group Metadata]
 - [man7.org - cryptsetup]
 
 [Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
+[Arch Wiki - Partitioning#Partition_alignment]: https://wiki.archlinux.org/index.php/Partitioning#Partition_alignment
 [Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
-[Red Hat - Appendix D. LVM Volume Group Metadata]: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/logical_volume_manager_administration/lvm_metadata
-[man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html
