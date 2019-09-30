@@ -6,11 +6,11 @@ This wiki documents my Arch Linux setup and configuration.
 
 Regarding Linux, I'm a noob.
 
-*I* regard my setup and the this wiki as a *learning platform*, so *you* should regard the setup and the facts stated on this wiki as inherently *incomplete* and *flawed*.
+I regard my setup and the this wiki as a *learning platform*, so you should regard the setup and the facts stated on this wiki as *inherently incomplete and flawed*.
 
 ## Purpose
 
-The wiki serves as a quick reference for all kinds of information that was *mostly* gathered from the official Arch Wiki over time.
+The wiki serves as a quick reference for all kinds of information that was mostly gathered from the official Arch Wiki over time.
 
 It's a collection of all kinds knowledge and links I tend to often look up or quickly forget.
 
@@ -21,4 +21,5 @@ The wiki keeps evolving, much like my setup, so I don't hesitate to throw things
 - [Home](Home)
 - [Hardware](Hardware)
 - [Partitioning](Partitioning)
+  - [Partition Alignment](Partition-Alignment)
 - [Installation](Installation)
