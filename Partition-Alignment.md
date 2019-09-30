@@ -15,10 +15,13 @@ E.g. a drive containing a GPT partition containing a cryptographic LUKS volume c
 First generation SSD's controllers were kind of simple. On top of that, the whole storage ecosystem was still maladjusted to non-SSD storage. To get maximum lifetime and performance out of first generation SSDs, lots of fiddling around was required. That's how it usually is with new technology.
 
 But we've come a long way since then. The whole ecosystem around storage evolved, as did SSD technology. And there's no stop in sight, the industry constantly keeps innovating.
+
 Modern SSD controllers are very, very sophisticated pieces of hardware. Under the hood, many things happen. [Garbage collection][Wikipedia - Garbage collection], [wear leveling][Wikipedia - Wear leveling], [write amplification][Wikipedia - Write amplification] to name *a few*.
 
 While it was possible (and required) to understand everything going on under the hood to a certain degree in the early days, in my opinion that would be almost impossible today.
+
 So unless you're an electcrical engineer working for a flash memory manufacturer or someone who creates massive, enterprise-scale storage solutions, you really don't have to know about these implementation details, i.e. SSD internal specifics.
+
 As an average consumer you should regard implementation details as black magic and trust the engineers that build SSDs and the ecosystem around it to choose *sane default settings* for you.
 
 ### MiB alignment
