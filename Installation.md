@@ -97,8 +97,6 @@ Read more about why and how to properly align partitions for TLC SSDs.
 
 #### Preparing the disk
 
-
-
 #### Partitioning with gdisk
 
 #### Partitioning Windows partitions with diskpart
@@ -110,10 +108,8 @@ Read more about why and how to properly align partitions for TLC SSDs.
 
 ## Links
 
-- [Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]
 - [Wikipedia - GUID Partition Table]
 
-[Why does Linux list NVMe drives as /dev/nvme0 instead of /dev/sda?]: https://superuser.com/questions/1449499/why-does-linux-list-nvme-drives-as-dev-nvme0-instead-of-dev-sda
 [Wikipedia - GUID Partition Table]: https://en.wikipedia.org/wiki/GUID_Partition_Table
 [man7.org - cryptsetup]: http://man7.org/linux/man-pages/man8/cryptsetup.8.html
 [Arch Wiki - dm-crypt - Drive Preparation]: https://wiki.archlinux.org/index.php/Dm-crypt/Drive_preparation
