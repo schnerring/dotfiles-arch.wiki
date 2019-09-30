@@ -1,12 +1,8 @@
-Partition alignment is important in regards to performance, longevity and resilience of a storage system.
-
-When setting up more advanced storage systems on enterprise scale, e.g. RAID or ZFS, adjusting alignment and other parts of the storage system is very important.
+Partition alignment should always be considered in regards to performance, longevity and resilience when setting up any kind of storage system. On a small scale, misaligned storage systems might even go unnoticed but when setting up more advanced storage systems on enterprise scale, e.g. RAID or ZFS, adjusting alignment and other parts of the storage system becomes more and more important.
 
 ## Preface
 
-This article focuses on partition alignment. Throughout the article the word **alignment** refers to any layer of a given storage system.
-
-E.g. a drive containing a GPT partition containing a cryptographic LUKS volume containing logical LVM partitions. In this case, all of the following storage system layers need to be aligned:
+Throughout the article the word **alignment** refers to any alignable layer of a given storage system. E.g. a drive containing a GPT partition containing a cryptographic LUKS volume containing logical LVM partitions. The following layers are subject to alignment:
 
 - GPT partitioning
 - cryptographic LUKS volume
@@ -14,7 +10,7 @@ E.g. a drive containing a GPT partition containing a cryptographic LUKS volume c
 
 ## Humble beginnings
 
-In the early days, SSD controllers were kind of simple. Also, the whole storage ecosystem was adjusted to non-SSD storage. To get maximum lifetime and performance out of an SSD, lots of fiddling around was required.
+In the early days, SSD controllers were kind of simple. Also, the whole storage ecosystem was still maladjusted to non-SSD storage. To get maximum lifetime and performance out of an SSD, lots of fiddling around was required.
 
 We've come a long way since then. The whole ecosystem around storage evolved, as did SSD technology. And there's no stop in sight, the industry constantly keeps innovating.
 
