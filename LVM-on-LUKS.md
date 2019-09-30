@@ -8,7 +8,7 @@ To encrypt `nvme0n1p6`, `dm-crypt` and its `LUKS` subsystem is used. Inside the 
       ├─schnerring--desktop-arch--swap  lvm      38G     [SWAP]
       ├─schnerring--desktop-arch--root  lvm      32G     /
       ├─schnerring--desktop-arch--var   lvm      30G     /var
-      └─schnerring--desktop-arch--home  lvm     113G     /home
+      └─schnerring--desktop-arch--home  lvm     200G     /home
 
 - `cryptlvm`: `LUKS` encrypted, LVM `Physical Volume (PV)`
 - `schnerring-desktop`: LVM `Volume Group (VG)`
@@ -20,7 +20,7 @@ When setting up LUKS encrypted volumes, part of the volume is reserved for metad
 
 > For 512 bit key length (e.g. for aes-xts-plain with 512 bit key) the header is **2 MiB**. LUKS2 header is **4 MiB** or if created with cryptsetup < 2.1 or **16 MiB** if created with cryptsetup ≥ 2.1. [source][Arch Wiki - dm-crypt - Drive Preparation]
 
-`LVM`'s *physical volumes* and *volume groups* also store metadata:
+LVM also stores metadata:
 
 > By default, an identical copy of the metadata is maintained in every metadata area in every physical volume within the volume group. [source][Red Hat - Appendix D. LVM Volume Group Metadata]
 

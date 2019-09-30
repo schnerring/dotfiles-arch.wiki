@@ -28,7 +28,7 @@ As an average consumer you should regard implementation details as black magic a
 
 > `fdisk`, `gdisk` and `parted` handle alignment automatically. See [GNU Parted#Check alignment](https://wiki.archlinux.org/index.php/GNU_Parted#Check_alignment) if you want to verify your alignment after partitioning. [source][Arch Wiki - Partitioning#Partition_alignment]
 
-By default, `gdisk` aligns on 2048-sector boundaries on a 512B sector drive which happens to be 1 MiB.
+By default, `gdisk` aligns on 2048-sector boundaries on a 512 B sector drive which happens to be 1 MiB.
 
 `cryptsetup` reserves space for metadata which by default is MiB aligned.
 
@@ -38,8 +38,6 @@ If `pvcreate`ing without partitioning the drive first, specify `--dataalignment 
 ## Aligning partitioning to SSD's *Erase Block Size*
 
 It's a popular opinion that alignment to the *Erase Block Size (EBS)* of an SSD is a good idea. An SSD *block* or *Erase block* is the smallest unit that can be erased by the SSD.
-
-If you don't care about the exact size of allocatable space of your LVM container, this doesn't matter. Where it starts mattering is if you use a TLC SSD. It's generally good practice to align partitions to your SSD's Erase Block Size to increase longevity and performance(?). TLC drives have an odd EBS of 1.5 MiB. That's not a power of 2 and none of the partitioning tooling I know of takes this into account.
 
 ## Links
 
