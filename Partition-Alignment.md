@@ -12,7 +12,7 @@ E.g. a drive containing a GPT partition containing a cryptographic LUKS volume c
 
 ## Humble beginnings
 
-First generation SSD's controllers were kind of simple. On top of that, the whole storage ecosystem was still maladjusted to non-SSD storage. To get maximum lifetime and performance out of first generation SSDs, lots of fiddling around was required. That's how it usually is with new technology.
+First generation SSD's controllers were kind of simple. On top of that, the whole storage ecosystem was still maladjusted to non-SSD storage. To get maximum lifetime and performance out of SSDs in the early days, lots of fiddling around was required. That's how it usually is with new technology.
 
 But we've come a long way since then. The whole ecosystem around storage evolved, as did SSD technology. And there's no stop in sight, the industry constantly keeps innovating.
 
@@ -35,7 +35,7 @@ By default, `gdisk` aligns on 2048-sector boundaries on a 512 B sector drive whi
 `pvcreate`, `vgcreate` and `lvcreate` default settings also use MiB alignment if used on a partitioned drive.
 If `pvcreate`ing without partitioning the drive first, specify `--dataalignment 1m`.
 
-## Aligning partitioning to SSD's *Erase Block Size*
+## Aligning partitioning to SSD's Erase Block Size
 
 It's a popular opinion that alignment to the *Erase Block Size (EBS)* of an SSD is a good idea. An SSD *block* or *Erase block* is the smallest unit that can be erased by the SSD.
 
